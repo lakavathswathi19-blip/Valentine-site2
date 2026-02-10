@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Be My Valentine 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            overflow: hidden;
+        }
+
+        h1 {
+            margin-top: 60px;
+            color: white;
+            font-size: 38px;
+            text-shadow: 2px 2px 8px #ff1e56;
+        }
+
+        p {
+            color: white;
+            font-size: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            margin: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background-color: #28a745; color: white; }
+
+        #noBtn {
+            background-color: #dc3545;
+            color: white;
+            position: absolute;
+        }
+
+        #loveMessage {
+            display: none;
+            font-size: 26px;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .heart {
+            position: absolute;
+            color: red;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -10%; }
+            100% { top: 110%; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>shivakrishna You Be My Valentine? 💘</h1>
+    <p>bava i love you.Do you love me? 🌸</p>
+
+    <button id="yesBtn" onclick="showLove()">Yes 💖</button>
+    <button id="noBtn" onmouseover="moveButton()">No 😜</button>
+
+    <div id="loveMessage">Yayyy!! You just made my day 😍💞</div>
+
+    <script>
+        function showLove() {
+            document.getElementById("loveMessage").style.display = "block";
+        }
+
+        function moveButton() {
+            const btn = document.getElementById("noBtn");
+            btn.style.top = Math.random() * window.innerHeight + "px";
+            btn.style.left = Math.random() * window.innerWidth + "px";
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "💖";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>
